@@ -5,10 +5,14 @@ from player import *
 # I'm going to be making a python game =D
 
 def main():
-    pygame.init()
-    clock = pygame.time.Clock()
-    dt:float = 0.0
-    player_triangle = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
+    pygame.init() # The whole reason this works
+    clock = pygame.time.Clock() # We calculating the FPS in this Beyotch
+    dt:float = 0.0 # Delta Time
+    updatable = pygame.sprite.Group() # The updatable objects
+    drawable = pygame.sprite.Group() # The drawable objects
+    Player.containers = (updatable, drawable) # Groups the player in these two containers
+    player_triangle = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2) # The player is a triangle, duh
+    
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
@@ -18,7 +22,9 @@ def main():
 
     # This will be the game Loop
     while True:
-        player_triangle.update(dt)
+        for thing in updatable: # updates whatever thing is in the "updatable" group
+            thing.update(dt)
+        
         log_state()
 
         for event in pygame.event.get():
@@ -27,8 +33,8 @@ def main():
         
         screen.fill("black")
 
-        # The player
-        player_triangle.draw(screen)
+        for thing in drawable: # updates whatever thing is in the "drawable" group
+            thing.draw(screen)
 
         pygame.display.flip()
 
