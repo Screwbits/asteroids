@@ -1,6 +1,7 @@
 import pygame
+import sys
 from constants import *
-from logger import log_state
+from logger import log_state, log_event
 from player import *
 from asteroid import *
 from asteroidfield import *
@@ -13,7 +14,7 @@ def main():
     updatable = pygame.sprite.Group() # The updatable objects
     drawable = pygame.sprite.Group() # The drawable objects
     asteroids = pygame.sprite.Group() # This is to track individual asteroids
-    
+
     Player.containers = (updatable, drawable) # Groups the player in these two containers
     Asteroid.containers = (asteroids, updatable, drawable) # This contains all the asteroids
     AsteroidField.containers = (updatable) # It's ONLY updatable
@@ -34,6 +35,13 @@ def main():
             thing.update(dt)
         
         log_state()
+
+        for thing in asteroids:
+            if (thing.collides_with(player_triangle) == True):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
