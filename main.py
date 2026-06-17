@@ -47,9 +47,8 @@ def main():
 
             for another_thing in shots:
                 if (another_thing.collides_with(thing) == True):
-                    log_event("asteroid_shot")
-                    another_thing.kill()
-                    thing.kill()
+                    another_thing.kill() # The shot dies(?)
+                    thing.split()
 
 
         for event in pygame.event.get():
