@@ -1,5 +1,6 @@
 from circleshape import *
 from constants import *
+from shot import *
 
 # Responsible for player variables
 class Player(CircleShape):
@@ -25,6 +26,16 @@ class Player(CircleShape):
         rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
         self.position += rotated_with_speed_vector
 
+    def shoot(self):
+        forward_face = self.triangle()[0] # Get the front part of the triangle
+        shot = Shot(forward_face[0], forward_face[1]) # This will spawn it in
+
+        shot_vector = pygame.Vector2(0,1) # Initalize a velocity for the shot
+        rotated_shot_vector = shot_vector.rotate(self.rotation) # rotates the shot here
+        shot.velocity = rotated_shot_vector # Sets the velocity in the new position
+        
+        shot.velocity *= PLAYER_SHOOT_SPEED # Makes it go faster
+
     def draw(self, screen: pygame.Surface) -> None:
         pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
 
@@ -39,3 +50,5 @@ class Player(CircleShape):
             self.move(dt + 0.005)
         if keys[pygame.K_s]:
             self.move(dt*-1 - 0.005)
+        if keys[pygame.K_SPACE]:
+            self.shoot()

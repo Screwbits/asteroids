@@ -5,6 +5,7 @@ from logger import log_state, log_event
 from player import *
 from asteroid import *
 from asteroidfield import *
+from shot import *
 # I'm going to be making a python game =D
 
 def main():
@@ -14,10 +15,12 @@ def main():
     updatable = pygame.sprite.Group() # The updatable objects
     drawable = pygame.sprite.Group() # The drawable objects
     asteroids = pygame.sprite.Group() # This is to track individual asteroids
+    shots = pygame.sprite.Group() # This is for the shots
 
     Player.containers = (updatable, drawable) # Groups the player in these two containers
     Asteroid.containers = (asteroids, updatable, drawable) # This contains all the asteroids
     AsteroidField.containers = (updatable) # It's ONLY updatable
+    Shot.containers = (shots, updatable, drawable) # Has the shots as well as the means to update & draw
 
     player_triangle = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2) # The player is a triangle, duh
     the_asteroids = AsteroidField()
