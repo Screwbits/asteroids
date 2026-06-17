@@ -2,6 +2,8 @@ import pygame
 from constants import *
 from logger import log_state
 from player import *
+from asteroid import *
+from asteroidfield import *
 # I'm going to be making a python game =D
 
 def main():
@@ -10,8 +12,14 @@ def main():
     dt:float = 0.0 # Delta Time
     updatable = pygame.sprite.Group() # The updatable objects
     drawable = pygame.sprite.Group() # The drawable objects
+    asteroids = pygame.sprite.Group() # This is to track individual asteroids
+    
     Player.containers = (updatable, drawable) # Groups the player in these two containers
+    Asteroid.containers = (asteroids, updatable, drawable) # This contains all the asteroids
+    AsteroidField.containers = (updatable) # It's ONLY updatable
+
     player_triangle = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2) # The player is a triangle, duh
+    the_asteroids = AsteroidField()
     
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
